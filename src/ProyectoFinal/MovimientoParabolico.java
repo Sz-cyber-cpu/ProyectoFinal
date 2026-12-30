@@ -50,7 +50,7 @@ public class MovimientoParabolico {
 	            } catch (NumberFormatException e) {
 	               
 	            }
-	            System.out.println("Valor no valido. Intenta de nuevo.");
+	            System.out.println("Valor no valido. Ingrese uno correcto.");
 	        }
 	    }
 

@@ -29,7 +29,7 @@ public class MPLimpio01 {
      * @param args argumentos de la linea de comandos (no se usan)
      */
     public static void main(String[] args) {
-        double angulo = 45;
+        double angulo = 60;
         double velocidad = 20;
         double altura = 10;
         int opcion;
