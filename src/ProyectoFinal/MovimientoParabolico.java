@@ -2,11 +2,11 @@ package ProyectoFinal;
 import java.util.Scanner;
 
 public class MovimientoParabolico {
-	 static final double G = 9.81; // gravedad (m/s^2)
+	 static final double G = 9.81;
 	    static final Scanner sc = new Scanner(System.in);
 
 	    public static void main(String[] args) {
-	        // Datos iniciales
+	      
 	        double angulo = 60, velocidad = 150, altura = 0;
 
 	        while (true) {
@@ -36,21 +36,19 @@ public class MovimientoParabolico {
 	        }
 	    }
 
-	    /** Pide un numero hasta que sea valido y este dentro del rango. */
-	    static double leer(String mensaje, double min, double max) {
+	   static double leer(String mensaje, double min, double max) {
 	        while (true) {
 	            System.out.print(mensaje);
 	            if (!sc.hasNextLine()) {
 	                System.exit(0);
 	            }
 	            try {
-	                // Acepta punto o coma decimal
 	                double valor = Double.parseDouble(sc.nextLine().trim().replace(',', '.'));
 	                if (valor >= min && valor <= max) {
 	                    return valor;
 	                }
 	            } catch (NumberFormatException e) {
-	                // se muestra el aviso de abajo
+	               
 	            }
 	            System.out.println("Valor no valido. Intenta de nuevo.");
 	        }
@@ -61,7 +59,6 @@ public class MovimientoParabolico {
 	        double vx = v0 * Math.cos(rad);
 	        double vy = v0 * Math.sin(rad);
 
-	        // Raiz positiva de: h0 + vy*t - (g*t^2)/2 = 0
 	        double tVuelo = (vy + Math.sqrt(vy * vy + 2 * G * h0)) / G;
 	        double alturaMax = vy > 0 ? h0 + (vy * vy) / (2 * G) : h0;
 	        double alcance = vx * tVuelo;

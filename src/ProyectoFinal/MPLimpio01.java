@@ -103,10 +103,10 @@ public class MPLimpio01 {
         double vx = v0 * Math.cos(radianes);
         double vy = v0 * Math.sin(radianes);
 
-        double tVuelo = (vy + Math.sqrt(vy * vy + 2 * G * h0)) / G;
-        double alturaMax = vy > 0 ? h0 + (vy * vy) / (2 * G) : h0;
-        double alcance = vx * tVuelo;
-        double velocidadImpacto = Math.hypot(vx, vy - G * tVuelo);
+        double tVuelo = calcularTiempoVuelo(angulo, v0, h0);
+        double alturaMax = calcularAlturaMaxima(angulo, v0, h0);
+        double alcance = calcularAlcance(angulo, v0, h0);
+        double velocidadImpacto = calcularVelocidadImpacto(angulo, v0, h0);
 
         System.out.println("\n========== MOVIMIENTO PARABOLICO ==========");
         System.out.printf("Angulo: %.2f grados   Velocidad: %.2f m/s   Altura: %.2f m%n",
@@ -124,5 +124,36 @@ public class MPLimpio01 {
             double y = Math.max(0, h0 + vy * t - 0.5 * G * t * t);
             System.out.printf("%8.2f %10.2f %10.2f %10.2f%n", t, vx * t, y, vy - G * t);
         }
+    }
+    /*
+     * Calcula cuánto tiempo (en segundos) permanece el proyectil en el aire desde que se lanza hasta que toca el suelo
+     */
+    public static double calcularTiempoVuelo(double angulo, double v0, double h0) {
+        double vy = v0 * Math.sin(Math.toRadians(angulo));
+        return (vy + Math.sqrt(vy * vy + 2 * G * h0)) / G;
+    }
+    /*
+     * Calcula el punto más alto (en metros) que alcanza el proyectil sobre el suelo. Si el disparo apunta hacia arriba
+     */
+    public static double calcularAlturaMaxima(double angulo, double v0, double h0) {
+        double vy = v0 * Math.sin(Math.toRadians(angulo));
+        return vy > 0 ? h0 + (vy * vy) / (2 * G) : h0;
+    }
+    /*
+     * Calcula la distancia horizontal total (en metros) que recorre el proyectil antes de caer al suelo.
+     */
+    public static double calcularAlcance(double angulo, double v0, double h0) {
+        double vx = v0 * Math.cos(Math.toRadians(angulo));
+        return vx * calcularTiempoVuelo(angulo, v0, h0);
+    }
+    /*
+     * Calcula la rapidez total (en m/s) con la que el proyectil golpea el suelo.
+     */
+    public static double calcularVelocidadImpacto(double angulo, double v0, double h0) {
+        double radianes = Math.toRadians(angulo);
+        double vx = v0 * Math.cos(radianes);
+        double vy = v0 * Math.sin(radianes);
+        double tVuelo = calcularTiempoVuelo(angulo, v0, h0);
+        return Math.hypot(vx, vy - G * tVuelo);
     }
 }
