@@ -125,29 +125,49 @@ public class MPLimpio01 {
             System.out.printf("%8.2f %10.2f %10.2f %10.2f%n", t, vx * t, y, vy - G * t);
         }
     }
-    /*
-     * Calcula cuánto tiempo (en segundos) permanece el proyectil en el aire desde que se lanza hasta que toca el suelo
+    /**
+     * Calcula el tiempo total de vuelo del proyectil.
+     *
+     * @param angulo ángulo de lanzamiento en grados.
+     * @param v0 velocidad inicial en m/s.
+     * @param h0 altura inicial en metros.
+     * @return tiempo total de vuelo en segundos.
      */
     public static double calcularTiempoVuelo(double angulo, double v0, double h0) {
         double vy = v0 * Math.sin(Math.toRadians(angulo));
         return (vy + Math.sqrt(vy * vy + 2 * G * h0)) / G;
     }
-    /*
-     * Calcula el punto más alto (en metros) que alcanza el proyectil sobre el suelo. Si el disparo apunta hacia arriba
+    /**
+     * Calcula la altura máxima alcanzada por el proyectil.
+     *
+     * @param angulo ángulo de lanzamiento en grados.
+     * @param v0 velocidad inicial en m/s.
+     * @param h0 altura inicial en metros.
+     * @return altura máxima en metros.
      */
     public static double calcularAlturaMaxima(double angulo, double v0, double h0) {
         double vy = v0 * Math.sin(Math.toRadians(angulo));
         return vy > 0 ? h0 + (vy * vy) / (2 * G) : h0;
     }
-    /*
-     * Calcula la distancia horizontal total (en metros) que recorre el proyectil antes de caer al suelo.
+    /**
+     * Calcula el alcance horizontal del proyectil.
+     *
+     * @param angulo ángulo de lanzamiento en grados.
+     * @param v0 velocidad inicial en m/s.
+     * @param h0 altura inicial en metros.
+     * @return distancia horizontal en metros.
      */
     public static double calcularAlcance(double angulo, double v0, double h0) {
         double vx = v0 * Math.cos(Math.toRadians(angulo));
         return vx * calcularTiempoVuelo(angulo, v0, h0);
     }
-    /*
-     * Calcula la rapidez total (en m/s) con la que el proyectil golpea el suelo.
+    /**
+     * Calcula la magnitud de la velocidad del proyectil al impactar.
+     *
+     * @param angulo ángulo de lanzamiento en grados.
+     * @param v0 velocidad inicial en m/s.
+     * @param h0 altura inicial en metros.
+     * @return velocidad de impacto en m/s.
      */
     public static double calcularVelocidadImpacto(double angulo, double v0, double h0) {
         double radianes = Math.toRadians(angulo);
