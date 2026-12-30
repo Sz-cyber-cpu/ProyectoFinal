@@ -7,3 +7,7 @@ target/
 bin/
 target/
 *.class
+
+bin/
+target/
+*.class
